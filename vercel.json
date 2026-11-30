@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/certificates-of-harvard", "destination": "/about/#hms", "permanent": true },
+    { "source": "/certificates-of-robert-simic-coaching-institute", "destination": "/about/#rsci", "permanent": true },
+    { "source": "/certificates-of-jj", "destination": "/about/#jj", "permanent": true },
+    { "source": "/coach-sawsan-in-the-news", "destination": "/about/", "permanent": true },
+    { "source": "/my-blogs", "destination": "/coaching/", "permanent": true },
+    { "source": "/contact", "destination": "/booking/#contact", "permanent": true },
+    { "source": "/shop", "destination": "/booking/", "permanent": true },
+    { "source": "/cart", "destination": "/booking/", "permanent": true },
+    { "source": "/checkout", "destination": "/booking/", "permanent": true },
+    { "source": "/my-account", "destination": "/booking/", "permanent": true },
+    { "source": "/product/:slug*", "destination": "/booking/", "permanent": true },
+    { "source": "/product-category/:slug*", "destination": "/booking/", "permanent": true },
+    { "source": "/category/:slug*", "destination": "/coaching/", "permanent": true },
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/wp-admin/:path*", "destination": "/", "permanent": false },
+    { "source": "/wp-login.php", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}
