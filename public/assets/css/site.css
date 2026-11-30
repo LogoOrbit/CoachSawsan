@@ -708,3 +708,54 @@ main { overflow-x: clip; }
 .q-stack:hover .s3 { transform: rotate(6deg) translate(-6px, 8px); }
 .q-stack:hover .s4 { transform: rotate(-7deg) translate(6px, 6px); }
 @media (max-width: 880px) { .q-stack { height: 340px; max-width: 420px; } }
+
+/* ================= Home hero motion ================= */
+.hero { --p: 0; }
+/* Intro: C draws, photo opens, seal stamps, words rise */
+.hero .ring-c path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .hero:not(.hero-in) .ring-c path { stroke-dashoffset: 1; }
+.js .hero.hero-in .ring-c path { animation: c-draw 1.5s .15s var(--ease) both; }
+.js .hero.hero-in .ring-photo { animation: photo-open 1.3s .35s var(--ease) both; }
+.js .hero.hero-in .ring-seal { animation: seal-stamp .9s 1.15s cubic-bezier(.34, 1.56, .64, 1) both; }
+.js .hero.hero-in .ring-badge { animation: badge-in .8s 1.6s var(--ease) both; }
+.js .hero.hero-in .ring-text { animation: spin 60s linear infinite, fade-in 1.4s .6s ease both; }
+.js .hero .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.js .hero .split .w > span { display: inline-block; transform: translateY(105%); }
+.js .hero.hero-in .split .w > span { animation: word-up 1s var(--ease) both; }
+.hero.hero-in .split .w:nth-child(1) > span { animation-delay: .1s; }
+.hero.hero-in .split .w:nth-child(2) > span { animation-delay: .18s; }
+.hero.hero-in .split .w:nth-child(3) > span { animation-delay: .26s; }
+.hero.hero-in .split .w:nth-child(4) > span { animation-delay: .34s; }
+.hero.hero-in .split .w:nth-child(5) > span { animation-delay: .42s; }
+@keyframes c-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes photo-open { from { clip-path: circle(0% at 50% 50%); transform: scale(1.25); } to { clip-path: circle(50% at 50% 50%); transform: none; } }
+@keyframes seal-stamp { 0% { opacity: 0; transform: rotate(-8deg) scale(2.4) rotate(-50deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: rotate(-8deg); } }
+@keyframes badge-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes word-up { to { transform: none; } }
+
+/* Scroll parallax (independent translate/rotate/scale so it layers on the intro) */
+.hero .ring { translate: 0 calc(var(--p) * 110px); scale: calc(1 - var(--p) * .12); will-change: translate, scale; }
+.hero .ring-text { rotate: calc(var(--p) * 200deg); }
+.hero .ring-c { rotate: calc(var(--p) * -35deg); }
+.hero .ring-photo img { scale: calc(1.08 + var(--p) * .25); translate: 0 calc(var(--p) * -24px); }
+.hero .ring-seal { rotate: calc(var(--p) * 160deg); translate: calc(var(--p) * -26px) calc(var(--p) * 40px); }
+.hero .ring-badge { translate: calc(var(--p) * 30px) calc(var(--p) * -70px); }
+.hero .wrap > .rv:first-child { translate: 0 calc(var(--p) * -50px); opacity: calc(1 - var(--p) * .7); }
+.hero::before { translate: 0 calc(var(--p) * 160px); }
+
+/* Phones: ring leads the first screen */
+@media (max-width: 920px) {
+  .hero { padding-top: calc(var(--header-h) + 8px); padding-bottom: 56px; }
+  .hero .wrap { gap: 6px; }
+  .hero .wrap > .rv.d1 { order: -1; }
+  .hero .ring { max-width: 340px; }
+  .hero .ring-badge { right: -2%; bottom: 4%; }
+  .hero h1 { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .ring, .hero .ring-text, .hero .ring-c, .hero .ring-photo img, .hero .ring-seal, .hero .ring-badge, .hero .wrap > .rv:first-child { translate: none; rotate: none; scale: none; opacity: 1; }
+  .js .hero .split .w > span { transform: none; animation: none; }
+  .js .hero .ring-c path { stroke-dashoffset: 0; animation: none; }
+}
+.hero h1.split { display: block; }

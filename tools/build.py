@@ -27,7 +27,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "13"
+ASSET_V = "14"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -361,7 +361,7 @@ RING_TEXT = "Life is 10% what you take · 90% how you take it · " * 2
 def ring(photo_html, badge=""):
     return f'''<div class="ring" aria-hidden="false">
   <svg class="ring-text" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="ringpath" d="M250,250 m-232,0 a232,232 0 1,1 464,0 a232,232 0 1,1 -464,0"/></defs><text><textPath href="#ringpath" textLength="1452" lengthAdjust="spacing">{RING_TEXT}</textPath></text></svg>
-  <svg class="ring-c" viewBox="0 0 100 100" aria-hidden="true"><path d="M81.1 18.9 A44 44 0 1 0 81.1 81.1" fill="none" stroke="#161312" stroke-width="5.6"/></svg>
+  <svg class="ring-c" viewBox="0 0 100 100" aria-hidden="true"><path d="M81.1 18.9 A44 44 0 1 0 81.1 81.1" fill="none" stroke="#161312" stroke-width="5.6" pathLength="1"/></svg>
   <div class="ring-photo">{photo_html}</div>
   {seal("ring-seal")}
   {badge}
@@ -373,11 +373,11 @@ def page_home():
     photo = img("hero-circle", "Coach Sawsan by the window with Tibetan singing bowls", sizes="(max-width: 920px) 300px, 380px", eager=True)
     badge = '<div class="ring-badge"><strong>11 certificates</strong>Harvard Medical School CME &amp; Robert Simic Coaching Institute</div>'
     marquee_items = "".join(f"<span>{t}</span>" for t in ["Breakthrough coaching", "Sound healing", "NLP", "Hypnotherapy", "Positive psychology", "Psychoneuroimmunology"])
-    body = f'''<section class="hero">
+    body = f'''<section class="hero" data-parallax>
   <div class="wrap">
     <div class="rv">
       {kicker("Life coach &amp; sound healer · Tyler, Texas")}
-      <h1>Change how you take life.</h1>
+      <h1 class="split" aria-label="Change how you take life."><span class="w"><span>Change</span></span> <span class="w"><span>how</span></span> <span class="w"><span>you</span></span> <span class="w"><span>take</span></span> <span class="w"><span>life.</span></span></h1>
       <p class="lede">I’m Sawsan, a certified life coach and sound healing practitioner. I help you release what holds you back and build the life you’ve always wanted, through coaching online and Tibetan singing bowl sessions near Tyler, Texas.</p>
       <div class="btns"><a class="btn btn-seal" href="/booking/#book">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#approach">How I work</a></div>
       <div class="facts"><div><b>Online</b>Coaching worldwide</div><div><b>Tyler, TX</b>Sound healing in person</div><div><b>10 yrs</b>Johnson &amp; Johnson MENA</div></div>

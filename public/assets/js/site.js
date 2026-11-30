@@ -73,6 +73,23 @@
     });
   });
 
+  // Home hero: intro sequence + scroll parallax (progress written to --p)
+  const hero = document.querySelector('[data-parallax]');
+  if (hero) {
+    requestAnimationFrame(() => hero.classList.add('hero-in'));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let ticking = false;
+      const set = () => {
+        const h = hero.offsetHeight || 1;
+        const p = Math.min(1, Math.max(0, scrollY / h));
+        hero.style.setProperty('--p', p.toFixed(4));
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+      set();
+    }
+  }
+
   const yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();
 })();
