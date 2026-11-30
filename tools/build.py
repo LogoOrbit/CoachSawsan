@@ -25,7 +25,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "4"
+ASSET_V = "8"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -159,14 +159,15 @@ BUSINESS_LD = {
 
 
 # ---------------------------------------------------------------- helpers
-def img(base, alt, sizes="100vw", cls="", eager=False):
+def img(base, alt, sizes="100vw", cls="", eager=False, pos=""):
     """Responsive <img> from public/assets/img/<base>-<width>.webp files."""
     widths = sorted(SIZES[base], key=lambda d: d[0])
     ss = ", ".join(f"/assets/img/{base}-{w}.webp {w}w" for w, h in widths)
     w, h = widths[-1]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img src="/assets/img/{base}-{w}.webp" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}{c}>'
+    st = f' style="object-position:{pos}"' if pos else ""
+    return f'<img src="/assets/img/{base}-{w}.webp" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}{c}{st}>'
 
 
 SEAL = '<img src="/assets/img/seal-220.webp" width="220" height="217" alt="" aria-hidden="true" class="{cls}" loading="lazy">'
@@ -241,7 +242,7 @@ def layout(path, title, desc, body, schema=(), og="/assets/img/hero-circle-900.w
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Raleway:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Raleway:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 {head_extra}{ld}</head>
 <body>
@@ -268,7 +269,12 @@ def crumbs_html(items):
 
 
 def kicker(t):
-    return f'<p class="kicker">{t}</p>'
+    # Section eyebrows were removed on purpose: headings stand on their own.
+    return ""
+
+
+def label(t):
+    return f'<p class="label">{t}</p>'
 
 
 def page_hero(items, label, h1, lede, ctas="", media=""):
@@ -280,7 +286,7 @@ def page_hero(items, label, h1, lede, ctas="", media=""):
 </section>'''
 
 
-def cta(title="Your next chapter starts with <em>one conversation.</em>", text="Book online, or call to talk it through first. No pressure, no script, just a conversation about where you are and where you want to be."):
+def cta(title="Your next chapter starts with one conversation.", text="Book online, or call to talk it through first. No pressure, no script, just a conversation about where you are and where you want to be."):
     return f'''<section class="sec on-seal cta">
   <div class="wrap rv">
     {seal("cta-seal")}
@@ -300,7 +306,7 @@ def offers_html(offers):
     return f'<div class="offers">{out}</div>'
 
 
-def menu_card(title="Choose your <em>experience.</em>"):
+def menu_card(title="Choose your experience."):
     return f'''<div class="menu-card rv">
   {seal("seal-top")}
   <h2>{title}</h2>
@@ -328,7 +334,7 @@ def quotes_html():
   <div class="wrap" data-quotes>
     <div class="split split-narrow top">
       <div class="quotes-side rv">
-        <div>{kicker("Client stories")}<h2>Change, in <em>their</em> words.</h2></div>
+        <div>{kicker("Client stories")}<h2>Change, in their words.</h2></div>
         <div class="quotes-ctrl"><button class="nav-arrow" type="button" data-prev aria-label="Previous testimonial">←</button><button class="nav-arrow" type="button" data-next aria-label="Next testimonial">→</button><div class="dots">{dots}</div></div>
       </div>
       <div class="quotes rv d1" aria-live="polite">{items}</div>
@@ -364,12 +370,12 @@ def ring(photo_html, badge=""):
 def page_home():
     photo = img("hero-circle", "Coach Sawsan by the window with Tibetan singing bowls", sizes="(max-width: 920px) 300px, 380px", eager=True)
     badge = '<div class="ring-badge"><strong>11 certificates</strong>Harvard Medical School CME &amp; Robert Simic Coaching Institute</div>'
-    marquee_items = "".join(f"<span>{t}</span>" for t in ["Breakthrough <i>coaching</i>", "Sound <i>healing</i>", "NLP", "Hypnotherapy", "Positive <i>psychology</i>", "Psychoneuroimmunology"])
+    marquee_items = "".join(f"<span>{t}</span>" for t in ["Breakthrough coaching", "Sound healing", "NLP", "Hypnotherapy", "Positive psychology", "Psychoneuroimmunology"])
     body = f'''<section class="hero">
   <div class="wrap">
     <div class="rv">
       {kicker("Life coach &amp; sound healer · Tyler, Texas")}
-      <h1>Change how you <em>take</em> life.</h1>
+      <h1>Change how you take life.</h1>
       <p class="lede">I’m Sawsan, a certified life coach and sound healing practitioner. I help you release what holds you back and build the life you’ve always wanted, through coaching online and Tibetan singing bowl sessions near Tyler, Texas.</p>
       <div class="btns"><a class="btn btn-seal" href="/booking/">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#approach">How I work</a></div>
       <div class="facts"><div><b>Online</b>Coaching worldwide</div><div><b>Tyler, TX</b>Sound healing in person</div><div><b>10 yrs</b>Johnson &amp; Johnson MENA</div></div>
@@ -382,7 +388,7 @@ def page_home():
 
 <section class="sec on-dark" id="approach">
   <div class="wrap">
-    <div class="head rv">{kicker("The approach")}<h2>Life is 10% what you take, <em>90% how you take it.</em></h2></div>
+    <div class="head rv">{kicker("The approach")}<h2>Life is 10% what you take, 90% how you take it.</h2></div>
     <div class="ratio">
       <div class="rv"><div class="ratio-num ratio-10">10<sup>%</sup></div><p class="ratio-label">What happens</p><p>Work, family, loss, change. We can’t always choose what life hands us.</p></div>
       <div class="rv d1"><div class="ratio-num ratio-90">90<sup>%</sup></div><p class="ratio-label">How you take it</p><p>Your beliefs, your words, the way your body holds stress. This is where real change happens, and where we work together.</p></div>
@@ -397,14 +403,14 @@ def page_home():
 
 <section class="sec">
   <div class="wrap">
-    <div class="head rv">{kicker("Ways to work together")}<h2>Two ways <em>to begin.</em></h2></div>
+    <div class="head rv">{kicker("Ways to work together")}<h2>Two ways to begin.</h2></div>
     <div class="paths">
       <a class="path rv" href="/coaching/">
-        <div class="path-media">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 860px) 100vw, 600px")}<span class="path-chip">Online · Worldwide</span></div>
+        <div class="path-media">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 860px) 100vw, 600px", pos="50% 4%")}<span class="path-chip">Online · Worldwide</span></div>
         <div class="path-body"><span class="path-for">For the mind</span><h3>Life Coaching</h3><p>One-on-one breakthrough sessions to uncover what holds you back and change it at the root, using NLP, hypnotherapy, positive psychology and PNI.</p><div class="path-foot"><span class="path-price"><b>$200</b>per session</span><span class="arrow">Explore coaching</span></div></div>
       </a>
       <a class="path rv d1" href="/sound-healing/">
-        <div class="path-media">{img("singing-bowl", "Tibetan singing bowl played during a sound healing session", sizes="(max-width: 860px) 100vw, 600px")}<span class="path-chip">Near Tyler, Texas</span></div>
+        <div class="path-media">{img("singing-bowl", "Tibetan singing bowl played during a sound healing session", sizes="(max-width: 860px) 100vw, 600px", pos="50% 60%")}<span class="path-chip">Near Tyler, Texas</span></div>
         <div class="path-body"><span class="path-for">For the body</span><h3>Sound Healing</h3><p>Lie down, close your eyes and listen. The vibration of Tibetan singing bowls guides you into a calm, meditative state.</p><div class="path-foot"><span class="path-price"><b>From $100</b>per person</span><span class="arrow">Explore sound healing</span></div></div>
       </a>
     </div>
@@ -413,21 +419,21 @@ def page_home():
 
 <section class="sec bg-paper2">
   <div class="wrap">
-    <div class="head-row"><div class="head rv">{kicker("Specialties")}<h2>Tools for <em>lasting</em> change.</h2></div><p class="lede rv d1" style="max-width:40ch;margin:0">Every session is shaped around you. These are the approaches I draw on.</p></div>
+    <div class="head-row"><div class="head rv">{kicker("Specialties")}<h2>Tools for lasting change.</h2></div><p class="lede rv d1" style="max-width:40ch;margin:0">Every session is shaped around you. These are the approaches I draw on.</p></div>
     {specialty_rows()}
   </div>
 </section>
 
 <section class="sec bg-blush" id="sound-healing">
   <div class="wrap split split-narrow">
-    <div class="frame tall rv">{img("sawsan-sound-healing", "Coach Sawsan with Tibetan singing bowls", sizes="(max-width: 880px) 90vw, 480px")}{seal("stamp")}</div>
+    <div class="frame tall rv">{img("sawsan-sound-healing", "Coach Sawsan with Tibetan singing bowls", sizes="(max-width: 880px) 90vw, 480px", pos="42% 20%")}{seal("stamp")}</div>
     <div>{menu_card()}</div>
   </div>
 </section>
 
 <section class="sec" id="credentials">
   <div class="wrap">
-    <div class="head-row"><div class="head rv">{kicker("Credentials")}<h2>Trained, certified, <em>trusted.</em></h2></div><a class="arrow rv" href="/about/#credentials">See all certificates</a></div>
+    <div class="head-row"><div class="head rv">{kicker("Credentials")}<h2>Trained, certified, trusted.</h2></div><a class="arrow rv" href="/about/#credentials">See all certificates</a></div>
     {logos_html()}
     <div class="numbers">
       <div class="number rv"><b>11</b><span>Professional certificates in coaching, NLP, hypnosis and clinical education</span></div>
@@ -455,7 +461,7 @@ def page_sound():
               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SH_FAQ]},
               {"@context": "https://schema.org", "@type": "VideoObject", "name": "Sound Healing with Coach Sawsan", "description": "Tibetan singing bowl sound healing with Coach Sawsan near Tyler, Texas.",
                "thumbnailUrl": SITE + "/assets/img/sound-healing-video-poster-480.webp", "uploadDate": "2024-09-27", "contentUrl": SITE + "/assets/video/sound-healing.mp4", "duration": "PT10S"}]
-    hero = page_hero(items, "For the body", "Sound healing <em>near Tyler, Texas.</em>",
+    hero = page_hero(items, "For the body", "Sound healing near Tyler, Texas.",
                      "Tibetan singing bowls guide you into a calm, meditative state. You simply lie down, close your eyes and listen. There’s nothing to do and nothing to get right.",
                      f'<div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call to book</a><a class="btn btn-line" href="#offerings">See pricing</a></div>',
                      f'<div class="rv d1">{ring(img("hero-circle", "Coach Sawsan with Tibetan singing bowls", sizes="320px", eager=True))}</div>')
@@ -464,12 +470,12 @@ def page_sound():
   <div class="wrap split split-wide">
     <div class="rv">
       {kicker("The practice")}
-      <h2>What is <em>sound healing?</em></h2>
+      <h2>What is sound healing?</h2>
       <p class="lede" style="color:var(--ink)">Sound healing is a therapeutic practice that uses sound vibrations to promote physical, emotional, and mental well-being.</p>
       <p>It involves using instruments, voice, or specific sound frequencies to create resonant vibrations that positively affect the mind and body. The principle behind sound healing is that everything in the universe, including the human body, vibrates at specific frequencies. When these frequencies are out of sync, it can lead to discomfort or illness. Sound healing aims to restore the natural vibrational harmony.</p>
       <h3 style="margin-top:1.6em">How it works</h3>
       <p>The vibrations from sound therapy may influence brain waves, circulation, and the nervous system, facilitating a state of relaxation, stress reduction, and healing. It is believed that sound waves penetrate deep into the body, helping to reduce blockages or energetic imbalances.</p>
-      <div class="note" style="margin-top:28px">{kicker("My instrument")}<p>Traditional Tibetan singing bowls.</p></div>
+      <div class="note" style="margin-top:28px">{label("My instrument")}<p>Traditional Tibetan singing bowls.</p></div>
     </div>
     <div class="rv d1"><div class="phone"><video src="/assets/video/sound-healing.mp4" poster="/assets/img/sound-healing-video-poster-480.webp" width="480" height="848" controls muted playsinline loop preload="metadata" aria-label="Sound healing with Coach Sawsan"></video>{seal("stamp")}</div></div>
   </div>
@@ -479,7 +485,7 @@ def page_sound():
 </section>
 <section class="sec" id="what-to-expect">
   <div class="wrap">
-    <div class="head rv">{kicker("Your session")}<h2>What to <em>expect.</em></h2></div>
+    <div class="head rv">{kicker("Your session")}<h2>What to expect.</h2></div>
     <ol class="steps">
       <li class="rv"><h3>Arrive &amp; settle</h3><p>A short conversation about how you’re feeling.</p></li>
       <li class="rv d1"><h3>Lie back &amp; listen</h3><p>Rest on a mat with blankets while the sound washes over you.</p></li>
@@ -489,11 +495,11 @@ def page_sound():
 </section>
 <section class="sec bg-paper2" id="faq">
   <div class="wrap narrow">
-    <div class="head rv">{kicker("Questions")}<h2>Sound healing <em>FAQ.</em></h2></div>
+    <div class="head rv">{kicker("Questions")}<h2>Sound healing FAQ.</h2></div>
     <div class="faq rv">{faq}</div>
   </div>
 </section>
-{cta("Give yourself an hour of <em>stillness.</em>", "Private sessions, home visits and group sound baths near Tyler, Texas. Call or book online.")}'''
+{cta("Give yourself an hour of stillness.", "Private sessions, home visits and group sound baths near Tyler, Texas. Call or book online.")}'''
     return layout("/sound-healing/", "Sound Healing in Tyler, TX | Tibetan Singing Bowls | Coach Sawsan",
                   "Relax deeply with Tibetan singing bowl sound healing near Tyler, Texas. Private sessions $130, home visits $150, group sound baths $100/person. Call +1 (719) 225-6176.",
                   body, schema)
@@ -501,9 +507,9 @@ def page_sound():
 
 def page_coaching():
     items = [("Home", "/"), ("Life Coaching", "/coaching/")]
-    hero = page_hero(items, "For the mind", "Life coaching to <em>change from within.</em>", ABOUT_TEXT,
+    hero = page_hero(items, "For the mind", "Life coaching to change from within.", ABOUT_TEXT,
                      f'<div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask on WhatsApp</a></div>',
-                     f'<div class="frame tall rv d1">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 880px) 90vw, 460px", eager=True)}{seal("stamp")}</div>')
+                     f'<div class="frame tall rv d1">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 880px) 90vw, 460px", eager=True, pos="50% 0%")}{seal("stamp")}</div>')
     journey = [
         ("Building the foundation", "A trusting relationship where you feel safe and supported."),
         ("Exploring the surface", "We look at the challenges, symptoms and problems you’ve identified."),
@@ -518,13 +524,13 @@ def page_coaching():
   <div class="wrap split split-wide top">
     <div class="rv">
       {kicker("The session")}
-      <h2>You need to be <em>heard, seen and understood.</em></h2>
+      <h2>You need to be heard, seen and understood.</h2>
       <p class="lede">This is the foundation for any relationship dynamic, and that includes the work we will do together.</p>
       <p>Coaching goes beyond surface-level solutions. We uncover and address the underlying issues behind the symptoms and problems you face, so the change you make lasts.</p>
       <p>Every session is tailored to you, drawing on breakthrough coaching, neuro-linguistic programming, hypnotherapy, positive psychology and psychoneuroimmunology.</p>
     </div>
     <aside class="price rv d1">
-      {kicker("Life Coach / Breakthrough Session")}
+      {label("Life Coach / Breakthrough Session")}
       <div class="amount">$200<small>per session</small></div>
       <p style="color:var(--on-dark-2);margin:0">Online, one-on-one, from anywhere in the world.</p>
       <ul><li>Uncover the root of what holds you back</li><li>Personal tools you can use every day</li><li>Guidance to sustain the change</li></ul>
@@ -534,13 +540,13 @@ def page_coaching():
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="head rv">{kicker("The journey")}<h2>From surface to <em>breakthrough.</em></h2></div>
+    <div class="head rv">{kicker("The journey")}<h2>From surface to breakthrough.</h2></div>
     <ol class="journey">{jhtml}</ol>
   </div>
 </section>
 <section class="sec bg-paper2">
   <div class="wrap">
-    <div class="head rv">{kicker("Specialties")}<h2>The tools <em>behind the work.</em></h2></div>
+    <div class="head rv">{kicker("Specialties")}<h2>The tools behind the work.</h2></div>
     {specialty_rows(exclude="sound-healing")}
   </div>
 </section>
@@ -555,7 +561,7 @@ def page_coaching():
 SPEC = {
     "break-through": ("Breakthrough Coaching | Find the Root Cause | Coach Sawsan",
         "Breakthrough coaching with certified life coach Coach Sawsan uncovers the root causes behind your challenges so you can make lasting change. Online sessions.",
-        "Breakthrough <em>coaching.</em>", "Discovering the core of your challenges. Real change often requires more than surface-level solutions.",
+        "Breakthrough coaching.", "Discovering the core of your challenges. Real change often requires more than surface-level solutions.",
         """<div class="prose">
 <p class="lede">Breakthrough Coaching is designed to uncover and address the underlying issues that are contributing to the symptoms and problems you face. It is a pivotal part of the coaching journey, aimed at identifying and resolving the root causes of your challenges.</p>
 <h2>What is breakthrough coaching?</h2>
@@ -575,7 +581,7 @@ SPEC = {
 </div>"""),
     "neuro-linguistic-programming-nlp": ("NLP Coaching (Neuro-Linguistic Programming) | Coach Sawsan",
         "Shift negative thought patterns with Neuro-Linguistic Programming (NLP) coaching. Build awareness and new habits with certified life coach Coach Sawsan.",
-        "Neuro-Linguistic <em>Programming.</em>", "NLP is a tool that helps you shift negative thought patterns and process loops. It focuses specifically on our language.",
+        "Neuro-Linguistic Programming.", "NLP is a tool that helps you shift negative thought patterns and process loops. It focuses specifically on our language.",
         """<div class="prose">
 <p class="lede">Through this reprogramming, we build awareness and tools for shifting how you talk about yourself and, consequently, your behaviors.</p>
 <p>This method can bust through tough mental barriers and give you more control over your thoughts and emotions, instead of letting them run you down.</p>
@@ -584,7 +590,7 @@ SPEC = {
 </div>"""),
     "hypnotherapy": ("Hypnotherapy Sessions | Coach Sawsan, Life Coach in Texas",
         "Hypnotherapy with Coach Sawsan as part of a personal coaching plan. A gentle, focused approach for those who feel ready.",
-        "Hypno<em>therapy.</em>", "Hypnosis isn’t for everyone, but for those who feel ready, it can be a powerful component of an effective plan for change.",
+        "Hypnotherapy.", "Hypnosis isn’t for everyone, but for those who feel ready, it can be a powerful component of an effective plan for change.",
         """<div class="prose">
 <p class="lede">Research has shown its effectiveness in positively progressing a variety of psychological and medical conditions, including physical pain relief.</p>
 <h2>Hypnotherapy in your sessions</h2>
@@ -592,7 +598,7 @@ SPEC = {
 </div>"""),
     "positive-psychology": ("Positive Psychology Coaching | Coach Sawsan",
         "Move out of fix-it mode with positive psychology coaching. Focus on your strengths and build the life you want with certified life coach Coach Sawsan.",
-        "Positive <em>psychology.</em>", "It’s easy to get caught up in fix-it mode: what is wrong and how we are failing.",
+        "Positive psychology.", "It’s easy to get caught up in fix-it mode: what is wrong and how we are failing.",
         """<div class="prose">
 <p class="lede">This default mode of thinking keeps us in negative patterns, because what we focus on creates our reality.</p>
 <h2>Positive psychology in your sessions</h2>
@@ -600,7 +606,7 @@ SPEC = {
 </div>"""),
     "psychoneuroimmunology-pni": ("Psychoneuroimmunology (PNI) Coaching | Coach Sawsan",
         "Explore how your mind influences your physical health and wellness with psychoneuroimmunology (PNI) coaching from Coach Sawsan.",
-        "Psychoneuro<em>immunology.</em>", "If part of what’s making you feel out of control and stuck is physical pain or dysfunction, we can explore psychoneuroimmunology (PNI) together.",
+        "Psychoneuroimmunology.", "If part of what’s making you feel out of control and stuck is physical pain or dysfunction, we can explore psychoneuroimmunology (PNI) together.",
         """<div class="prose">
 <p class="lede">PNI examines the relationships between the nervous system, immune system, and other internal functions.</p>
 <p>Together we explore how your mind can influence and affect your physical health and wellness. Like other systems in the body, these are connected too.</p>
@@ -620,7 +626,7 @@ def page_spec(slug):
     body = f'''{hero}
 <section class="sec bg-white"><div class="wrap narrow rv">{prose}
 <div class="btns" style="margin-top:40px"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online coaching</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask a question</a></div></div></section>
-<section class="sec bg-paper2"><div class="wrap"><div class="head rv">{kicker("Related")}<h2>Explore other <em>approaches.</em></h2></div>{specialty_rows(exclude=slug)}</div></section>
+<section class="sec bg-paper2"><div class="wrap"><div class="head rv">{kicker("Related")}<h2>Explore other approaches.</h2></div>{specialty_rows(exclude=slug)}</div></section>
 {cta()}'''
     big = max(SIZES[s["img"]])[0]
     return layout(f"/{slug}/", title, desc, body,
@@ -634,29 +640,28 @@ def page_about():
     for key, (org, sub, logo, certs) in CERTS.items():
         figs = "".join(f'<figure class="cert rv"><button type="button" data-full="/assets/img/cert-{f}-845.webp" data-alt="{e(org)}: {e(t)}" aria-label="Enlarge certificate: {e(t)}">{img("cert-" + f, f"{org} certificate awarded to Sawsan Isbaitah: {t}", sizes="(max-width: 760px) 45vw, 280px")}</button><figcaption>{e(t)}</figcaption></figure>' for f, t in certs)
         groups += f'<div class="cert-group" id="{key}"><div class="cert-head rv">{img(logo, org + " logo", sizes="54px")}<div><h3>{e(org)}</h3><p>{e(sub)}</p></div></div><div class="cert-grid">{figs}</div></div>'
-    hero = page_hero(items, "About", "Hello, I’m <em>Sawsan.</em>", ABOUT_TEXT,
+    hero = page_hero(items, "About", "Hello, I’m Sawsan.", ABOUT_TEXT,
                      f'<div class="btns"><a class="btn btn-seal" href="/booking/">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#credentials">My credentials</a></div>',
-                     f'<div class="frame tall rv d1">{img("sawsan-portrait-red", "Portrait of Coach Sawsan", sizes="(max-width: 880px) 90vw, 440px", eager=True)}{seal("stamp")}</div>')
+                     f'<div class="frame tall rv d1">{img("sawsan-portrait-red", "Portrait of Coach Sawsan", sizes="(max-width: 880px) 90vw, 440px", eager=True, pos="50% 0%")}{seal("stamp")}</div>')
     body = f'''{hero}
 <section class="sec bg-white">
   <div class="wrap split split-wide">
     <div class="rv">
       {kicker("My story")}
-      <h2>From corporate leadership to helping people <em>change from within.</em></h2>
+      <h2>From corporate leadership to helping people change from within.</h2>
       <p class="lede" style="color:var(--ink)">Before becoming a certified life coach, I spent ten years at Johnson &amp; Johnson MENA, where I received the J&amp;J Leadership Award.</p>
       <p>Today I am a certified Life Coach, NLP Coach, NLP Practitioner and Hypnotist through the Robert Simic Coaching Institute, and I have completed continuing medical education at Harvard Medical School in coaching, cognitive behavioral therapy and psychiatry.</p>
       <p>I work with clients online around the world, and offer Tibetan singing bowl sound healing in person near Tyler, Texas. From Texas, serving the world.</p>
     </div>
     <div class="note rv d1" id="jj" style="text-align:center;padding:40px 32px">
       {img("logo-jj", "Johnson & Johnson logo", sizes="96px", cls="")}
-      <p style="font:400 26px/1.3 var(--accent);font-style:italic;margin:22px 0 14px">“Ten years at Johnson &amp; Johnson MENA. Received the J&amp;J Leadership Award for her excellent work.”</p>
-      <p class="kicker" style="margin:0;justify-content:center">J&amp;J Leadership Award</p>
+      <p style="font:500 24px/1.4 var(--display);letter-spacing:-.01em;margin:22px 0 14px">“Ten years at Johnson &amp; Johnson MENA. Received the J&amp;J Leadership Award for her excellent work.”</p>
     </div>
   </div>
 </section>
 <section class="sec" id="credentials">
   <div class="wrap">
-    <div class="head rv">{kicker("Credentials")}<h2>Certifications &amp; <em>continuing education.</em></h2><p class="lede">Eleven professional certificates. Select one to see it full size.</p></div>
+    <div class="head rv">{kicker("Credentials")}<h2>Certifications &amp; continuing education.</h2><p class="lede">Eleven professional certificates. Select one to see it full size.</p></div>
     {groups}
   </div>
 </section>
@@ -671,22 +676,22 @@ def page_about():
 
 def page_booking():
     items = [("Home", "/"), ("Contact & Booking", "/booking/")]
-    hero = page_hero(items, "Contact &amp; booking", "Let’s <em>begin.</em>",
+    hero = page_hero(items, "Contact &amp; booking", "Let’s begin.",
                      "Choose sound healing near Tyler, Texas, or a life coaching session online. Prefer to talk first? Call, text or WhatsApp, and we’ll find the right fit together.",
                      f'<div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}{PHONE}</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}WhatsApp</a></div>')
     body = f'''{hero}
 <section class="sec" style="padding-top:0">
   <div class="wrap book">
     <div class="book-card rv">
-      {kicker("For the body · Near Tyler, Texas")}
-      <h2>Sound <em>Healing</em></h2>
+      {label("For the body · Near Tyler, Texas")}
+      <h2>Sound Healing</h2>
       <p class="muted">Tibetan singing bowl sessions. Comfortable clothes and an open mind are all you need.</p>
       {offers_html(SH_OFFERS)}
       <div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call to book</a><a class="btn btn-line" href="{CALENDLY}" target="_blank" rel="noopener">Book online</a></div>
     </div>
     <div class="book-card rv d1">
-      {kicker("For the mind · Online, worldwide")}
-      <h2>Life <em>Coaching</em></h2>
+      {label("For the mind · Online, worldwide")}
+      <h2>Life Coaching</h2>
       <p class="muted">One-on-one breakthrough sessions, drawing on NLP, hypnotherapy, positive psychology and PNI.</p>
       <div class="offers"><div class="offer"><h3>Life Coach / Breakthrough Session</h3><span class="offer-price">$200</span><p class="offer-meta">Online · One-on-one</p><p>Uncover the root of what holds you back and leave with tools for lasting change.</p></div></div>
       <div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">WhatsApp first</a></div>
@@ -695,7 +700,7 @@ def page_booking():
 </section>
 <section class="sec on-dark" id="contact">
   <div class="wrap">
-    <div class="head rv">{kicker("Say hello")}<h2>Still wondering how coaching <em>can help?</em></h2><p class="lede">Send a message and I’ll get back to you. From Texas, serving the world.</p></div>
+    <div class="head rv">{kicker("Say hello")}<h2>Still wondering how coaching can help?</h2><p class="lede">Send a message and I’ll get back to you. From Texas, serving the world.</p></div>
     <div class="contacts">
       <a class="contact rv" href="{TEL}">{ICON["phone"]}<small>Call or text</small><strong>{PHONE}</strong></a>
       <a class="contact rv d1" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}<small>WhatsApp</small><strong>Message me</strong></a>
@@ -710,7 +715,7 @@ def page_booking():
 
 
 def page_404():
-    body = f'''<section class="nf"><div class="wrap narrow rv">{seal("cta-seal")}<h1 style="font-size:clamp(44px,6vw,80px)">This page took <em>another path.</em></h1><p class="lede" style="margin:0 auto 34px">The page you’re looking for has moved or no longer exists.</p><div class="btns" style="justify-content:center"><a class="btn btn-seal" href="/">Back home</a><a class="btn btn-line" href="/booking/">Book a session</a></div></div></section>'''
+    body = f'''<section class="nf"><div class="wrap narrow rv">{seal("cta-seal")}<h1 style="font-size:clamp(44px,6vw,80px)">This page took another path.</h1><p class="lede" style="margin:0 auto 34px">The page you’re looking for has moved or no longer exists.</p><div class="btns" style="justify-content:center"><a class="btn btn-seal" href="/">Back home</a><a class="btn btn-line" href="/booking/">Book a session</a></div></div></section>'''
     return layout("/404", "Page not found | Coach Sawsan", "This page could not be found.", body)
 
 

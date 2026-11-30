@@ -62,6 +62,17 @@
     addEventListener('keydown', e => e.key === 'Escape' && lb.classList.contains('open') && close());
   }
 
+  // Buttons: fill grows from where the pointer enters or the finger taps
+  document.querySelectorAll('.btn').forEach(b => {
+    const at = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
+    b.addEventListener('pointerenter', at);
+    b.addEventListener('pointerleave', at);
+    b.addEventListener('pointerdown', e => {
+      at(e);
+      if (e.pointerType !== 'mouse') { b.classList.add('tap'); setTimeout(() => b.classList.remove('tap'), 600); }
+    });
+  });
+
   const yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();
 })();
