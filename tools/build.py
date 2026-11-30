@@ -27,7 +27,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "12"
+ASSET_V = "13"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -848,11 +848,14 @@ def page_specialities():
     <div class="btns">{book}<a class="btn btn-line" href="/{s["slug"]}/">Learn more</a></div>
   </div>
 </article>'''
-    index = "".join(f'<a href="#{s["slug"]}"><span>{i + 1:02d}</span>{e(s["short"] if s["slug"] != "psychoneuroimmunology-pni" else "PNI")}</a>' for i, s in enumerate(SPECIALTIES))
-    body = f'''<section class="page-hero solo">
-  <div class="wrap rv">{crumbs_html(items)}<h1>Specialities.</h1>
-  <p class="lede">Six approaches, one goal: to help you release what holds you back and build the life you’ve always wanted. Every session is shaped around you, and often combines more than one.</p>
-  <nav class="spec-index" aria-label="Specialities">{index}</nav></div>
+    tiles = "".join(f'<a class="sp-tile" href="#{s["slug"]}">{img(s["img"], s["alt"], sizes="200px")}<span><b>{i + 1:02d}</b>{e("PNI" if s["slug"] == "psychoneuroimmunology-pni" else s["name"].replace(" (NLP)", ""))}</span></a>' for i, s in enumerate(SPECIALTIES))
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="rv">{crumbs_html(items)}<h1>Specialities.</h1>
+    <p class="lede">Six approaches, one goal: to help you release what holds you back and build the life you’ve always wanted. Every session is shaped around you, and often combines more than one.</p>
+    <div class="btns"><a class="btn btn-seal" href="/booking/#book">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#break-through">Explore all six</a></div></div>
+    <nav class="sp-tiles rv d1" aria-label="Specialities">{tiles}</nav>
+  </div>
 </section>
 <section class="sec bg-white" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">{rows}</div></section>
 {cta()}'''
@@ -891,16 +894,20 @@ def page_quotes():
             inner = f'<h3>{e(q["title"])}</h3><ol class="q-pyr">' + "".join(f'<li style="--w:{40 + 60 * k / (n - 1):.0f}%">{e(x)}</li>' for k, x in enumerate(q["items"])) + "</ol>"
         cls = "q-card" + (" q-big" if q["kind"] == "quote" else "") + (" q-dark" if i in (1, 4) else "")
         cards += f'<figure class="{cls} rv{" d1" if i % 2 else ""}"><p class="label">{e(q["tag"])}</p>{inner}<figcaption>Coach Sawsan{orig}</figcaption></figure>'
-    body = f'''<section class="page-hero solo">
-  <div class="wrap rv">{crumbs_html(items)}<h1>Quotes.</h1>
-  <p class="lede">Short reminders from Coach Sawsan to carry with you: on courage, success, trust and the way you speak to yourself.</p></div>
+    body = f'''<section class="page-hero">
+  <div class="wrap">
+    <div class="rv">{crumbs_html(items)}<h1>Quotes.</h1>
+    <p class="lede">Short reminders from Coach Sawsan to carry with you: on courage, success, trust and the way you speak to yourself.</p>
+    <div class="btns"><a class="btn btn-seal" href="#all-quotes">Read the quotes</a><a class="btn btn-line" href="{SOCIAL["Instagram"]}" target="_blank" rel="noopener">{ICON["Instagram"]}Follow on Instagram</a></div></div>
+    <div class="q-stack rv d1" aria-hidden="true">{img("quote-2", "", sizes="260px", cls="s1")}{img("quote-7", "", sizes="260px", cls="s2")}{img("quote-5", "", sizes="260px", cls="s3")}{img("quote-6", "", sizes="260px", cls="s4")}</div>
+  </div>
 </section>
 <section class="sec-sm bg-white">
   <div class="wrap">
     <figure class="motto rv"><blockquote>To change your life, luck, or destiny, you must first change from within. No magic can do that, only your own efforts.</blockquote><figcaption>Coach Sawsan</figcaption></figure>
   </div>
 </section>
-<section class="sec">
+<section class="sec" id="all-quotes">
   <div class="wrap"><div class="q-grid">{cards}</div>
   <p class="muted rv" style="margin-top:44px;text-align:center">New reminders are shared on <a href="{SOCIAL["Instagram"]}" target="_blank" rel="noopener">Instagram</a>, <a href="{SOCIAL["TikTok"]}" target="_blank" rel="noopener">TikTok</a> and <a href="{SOCIAL["Facebook"]}" target="_blank" rel="noopener">Facebook</a>.</p></div>
 </section>
