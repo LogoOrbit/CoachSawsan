@@ -17,7 +17,9 @@ PHONE = "+1 (719) 225-6176"
 TEL = "tel:+17192256176"
 WA = "https://wa.me/17192256176"
 EMAIL = "me@coachsawsan.com"
-CALENDLY = "https://calendly.com/coach_sawsan"
+BOOK_SH = "/booking/?service=private#book"
+BOOK_CO = "/booking/?service=coaching#book"
+FORM_ACTION = "https://formsubmit.co/me@coachsawsan.com"
 SOCIAL = {
     "Facebook": "https://www.facebook.com/CoachSawsanEsbaitah/",
     "Instagram": "https://www.instagram.com/coachsawsan/",
@@ -25,7 +27,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "8"
+ASSET_V = "11"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -181,7 +183,7 @@ def socials():
     return "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Coach Sawsan on {n}">{ICON[n]}</a>' for n, u in SOCIAL.items())
 
 
-NAV = [("/coaching/", "Life Coaching"), ("/sound-healing/", "Sound Healing"), ("/about/", "About"), ("/booking/", "Contact")]
+NAV = [("/coaching/", "Life Coaching"), ("/sound-healing/", "Sound Healing"), ("/about/", "About"), ("/booking/#contact", "Contact")]
 
 
 def header(path):
@@ -191,7 +193,7 @@ def header(path):
   <div class="wrap">
     <a class="brand" href="/" aria-label="Coach Sawsan, home"><img src="/assets/img/logo-ink-306.webp" width="306" height="201" alt="Coach Sawsan: life is 10% what you take, 90% how you take it"></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-seal" href="/booking/">Book a session</a></nav>
+    <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn btn-seal" href="/booking/#book">Book a session</a></nav>
   </div>
 </header>'''
 
@@ -219,7 +221,7 @@ def footer():
 <div class="actionbar"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}WhatsApp</a></div>'''
 
 
-def layout(path, title, desc, body, schema=(), og="/assets/img/hero-circle-900.webp", head_extra=""):
+def layout(path, title, desc, body, schema=(), og="/assets/img/hero-circle-900.webp", head_extra="", scripts="", body_class=""):
     ld = "".join('<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(",", ":")) + "</script>\n" for s in schema)
     return f'''<!doctype html>
 <html lang="en">
@@ -245,14 +247,14 @@ def layout(path, title, desc, body, schema=(), og="/assets/img/hero-circle-900.w
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Raleway:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
 {head_extra}{ld}</head>
-<body>
+<body{(" class=\"" + body_class + "\"") if body_class else ""}>
 {header(path)}
 <main id="main">
 {body}
 </main>
 {footer()}
 <script src="/assets/js/site.js?v={ASSET_V}" defer></script>
-</body>
+{scripts}</body>
 </html>
 '''
 
@@ -292,7 +294,7 @@ def cta(title="Your next chapter starts with one conversation.", text="Book onli
     {seal("cta-seal")}
     <h2>{title}</h2>
     <p class="lede">{text}</p>
-    <div class="btns"><a class="btn btn-white" href="/booking/">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="{TEL}">{ICON["phone"]}{PHONE}</a></div>
+    <div class="btns"><a class="btn btn-white" href="/booking/#book">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="{TEL}">{ICON["phone"]}{PHONE}</a></div>
   </div>
 </section>'''
 
@@ -312,7 +314,7 @@ def menu_card(title="Choose your experience."):
   <h2>{title}</h2>
   <p class="lede">Tibetan singing bowl sessions near Tyler, Texas.</p>
   {offers_html(SH_OFFERS)}
-  <div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call to book</a><a class="btn btn-line" href="{CALENDLY}" target="_blank" rel="noopener">Book online</a></div>
+  <div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call to book</a><a class="btn btn-line" href="{BOOK_SH}">Book online</a></div>
   <p class="menu-note">Comfortable clothes and an open mind. Mats, blankets and pillows are provided.</p>
 </div>'''
 
@@ -377,7 +379,7 @@ def page_home():
       {kicker("Life coach &amp; sound healer · Tyler, Texas")}
       <h1>Change how you take life.</h1>
       <p class="lede">I’m Sawsan, a certified life coach and sound healing practitioner. I help you release what holds you back and build the life you’ve always wanted, through coaching online and Tibetan singing bowl sessions near Tyler, Texas.</p>
-      <div class="btns"><a class="btn btn-seal" href="/booking/">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#approach">How I work</a></div>
+      <div class="btns"><a class="btn btn-seal" href="/booking/#book">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#approach">How I work</a></div>
       <div class="facts"><div><b>Online</b>Coaching worldwide</div><div><b>Tyler, TX</b>Sound healing in person</div><div><b>10 yrs</b>Johnson &amp; Johnson MENA</div></div>
     </div>
     <div class="rv d1">{ring(photo, badge)}</div>
@@ -508,7 +510,7 @@ def page_sound():
 def page_coaching():
     items = [("Home", "/"), ("Life Coaching", "/coaching/")]
     hero = page_hero(items, "For the mind", "Life coaching to change from within.", ABOUT_TEXT,
-                     f'<div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask on WhatsApp</a></div>',
+                     f'<div class="btns"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask on WhatsApp</a></div>',
                      f'<div class="frame tall rv d1">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 880px) 90vw, 460px", eager=True, pos="50% 0%")}{seal("stamp")}</div>')
     journey = [
         ("Building the foundation", "A trusting relationship where you feel safe and supported."),
@@ -534,7 +536,7 @@ def page_coaching():
       <div class="amount">$200<small>per session</small></div>
       <p style="color:var(--on-dark-2);margin:0">Online, one-on-one, from anywhere in the world.</p>
       <ul><li>Uncover the root of what holds you back</li><li>Personal tools you can use every day</li><li>Guidance to sustain the change</li></ul>
-      <div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">Book a session</a><a class="btn btn-line" href="{TEL}">Call first</a></div>
+      <div class="btns"><a class="btn btn-seal" href="{BOOK_CO}">Book a session</a><a class="btn btn-line" href="{TEL}">Call first</a></div>
     </aside>
   </div>
 </section>
@@ -621,11 +623,11 @@ def page_spec(slug):
     title, desc, h1, lede, prose = SPEC[slug]
     items = [("Home", "/"), ("Life Coaching", "/coaching/"), (s["name"], f"/{slug}/")]
     hero = page_hero(items, "Specialty", h1, lede,
-                     f'<div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book a session · $200</a><a class="btn btn-line" href="{TEL}">{ICON["phone"]}Call</a></div>',
+                     f'<div class="btns"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book a session · $200</a><a class="btn btn-line" href="{TEL}">{ICON["phone"]}Call</a></div>',
                      f'<div class="frame rv d1">{img(s["img"], s["alt"], sizes="(max-width: 880px) 90vw, 460px", eager=True)}{seal("stamp")}</div>')
     body = f'''{hero}
 <section class="sec bg-white"><div class="wrap narrow rv">{prose}
-<div class="btns" style="margin-top:40px"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online coaching</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask a question</a></div></div></section>
+<div class="btns" style="margin-top:40px"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book online coaching</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask a question</a></div></div></section>
 <section class="sec bg-paper2"><div class="wrap"><div class="head rv">{kicker("Related")}<h2>Explore other approaches.</h2></div>{specialty_rows(exclude=slug)}</div></section>
 {cta()}'''
     big = max(SIZES[s["img"]])[0]
@@ -674,44 +676,140 @@ def page_about():
                   body, [crumbs_ld(items), person], og="/assets/img/sawsan-portrait-red-640.webp")
 
 
-def page_booking():
-    items = [("Home", "/"), ("Contact & Booking", "/booking/")]
-    hero = page_hero(items, "Contact &amp; booking", "Let’s begin.",
-                     "Choose sound healing near Tyler, Texas, or a life coaching session online. Prefer to talk first? Call, text or WhatsApp, and we’ll find the right fit together.",
-                     f'<div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}{PHONE}</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}WhatsApp</a></div>')
-    body = f'''{hero}
-<section class="sec" style="padding-top:0">
-  <div class="wrap book">
-    <div class="book-card rv">
-      {label("For the body · Near Tyler, Texas")}
-      <h2>Sound Healing</h2>
-      <p class="muted">Tibetan singing bowl sessions. Comfortable clothes and an open mind are all you need.</p>
-      {offers_html(SH_OFFERS)}
-      <div class="btns"><a class="btn btn-seal" href="{TEL}">{ICON["phone"]}Call to book</a><a class="btn btn-line" href="{CALENDLY}" target="_blank" rel="noopener">Book online</a></div>
+SUM_ICON = {
+    "service": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>',
+    "price": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12.5 12.5 20a1.5 1.5 0 0 1-2.1 0L4 13.6V4h9.6l6.4 6.4a1.5 1.5 0 0 1 0 2.1z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>',
+    "where": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    "when": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+}
+CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>'
+
+
+def svc(value, name, price, meta):
+    return f'<label class="svc"><input type="radio" name="service" value="{value}"><span class="svc-name">{e(name)}</span><span class="svc-price">{e(price)}</span><span class="svc-meta">{e(meta)}</span></label>'
+
+
+def booking_form():
+    summary = "".join(
+        f'<li data-sum="{k}" data-empty="{e(empty)}">{SUM_ICON[k]}<span>{e(empty)}</span></li>'
+        for k, empty in [("service", "Choose a session"), ("price", "Price"), ("where", "Location"), ("when", "Date and time")])
+    times = "".join(
+        f'<button type="button" class="chip time-chip" data-time="{k}" aria-pressed="false"><b>{n}</b><span>{h}</span></button>'
+        for k, n, h in [("morning", "Morning", "9am – 12pm"), ("afternoon", "Afternoon", "12 – 4pm"), ("evening", "Evening", "4 – 7pm")])
+    prefs = "".join(
+        f'<button type="button" class="chip" data-contact="{c}" aria-pressed="{"true" if c == "Call" else "false"}">{ICON[i]}{c}</button>'
+        for c, i in [("Call", "phone"), ("Text", "phone"), ("WhatsApp", "whatsapp"), ("Email", "mail")])
+    return f"""<form class="booker rv" data-booker action="{FORM_ACTION}" method="POST" novalidate>
+  <aside class="bk-side">
+    <div class="bk-who">
+      <div class="bk-avatar"><img class="face" src="/assets/img/sawsan-avatar-200.webp" width="200" height="200" alt="Sawsan Isbaitah"><img class="mini-seal" src="/assets/img/seal-220.webp" width="220" height="216" alt="" aria-hidden="true"></div>
+      <div><strong>Sawsan Isbaitah</strong><span>Life coach &amp; sound healer</span></div>
     </div>
-    <div class="book-card rv d1">
-      {label("For the mind · Online, worldwide")}
-      <h2>Life Coaching</h2>
-      <p class="muted">One-on-one breakthrough sessions, drawing on NLP, hypnotherapy, positive psychology and PNI.</p>
-      <div class="offers"><div class="offer"><h3>Life Coach / Breakthrough Session</h3><span class="offer-price">$200</span><p class="offer-meta">Online · One-on-one</p><p>Uncover the root of what holds you back and leave with tools for lasting change.</p></div></div>
-      <div class="btns"><a class="btn btn-seal" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">WhatsApp first</a></div>
+    <p class="bk-intro">Choose a session and a time that suits you. I’ll confirm with you personally, usually by phone or WhatsApp.</p>
+    <ul class="bk-sum" aria-live="polite">{summary}</ul>
+    <p class="bk-side-foot">Prefer to talk? <a href="{TEL}">{PHONE}</a></p>
+  </aside>
+  <div class="bk-main">
+    <div class="bk-progress">
+      <button type="button" class="bk-back" aria-label="Back" disabled>{BACK}</button>
+      <div class="bk-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="bk-count">Step 1 of 4</span>
+    </div>
+
+    <fieldset class="bk-step on">
+      <legend>What would you like to book?</legend>
+      <p class="bk-hint">Tap a session to continue.</p>
+      <p class="bk-group-title">Sound healing · near Tyler, Texas</p>
+      <div class="svc-list">
+        {svc("private", "Private Session", "$130", "1 hour · One-on-one, shaped around what you need that day")}
+        {svc("home", "Home Visit Session", "$150", "I bring the bowls to you, so you can relax at home")}
+        {svc("group", "Group Sound Bath", "$100 / person", "1 hour · Up to 3 people")}
+        {svc("events", "Events & Workplaces", "Inquire", "Retreats, teams and celebrations")}
+      </div>
+      <p class="bk-group-title">Life coaching · online, worldwide</p>
+      <div class="svc-list">
+        {svc("coaching", "Life Coach / Breakthrough Session", "$200", "One-on-one, by video call, from anywhere")}
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step">
+      <legend>When works for you?</legend>
+      <p class="bk-hint">Pick a preferred day and time of day. Sawsan will confirm the exact time with you.</p>
+      <div class="dates-wrap"><div class="dates" role="group" aria-label="Preferred date"></div></div>
+      <p class="bk-group-title">Time of day</p>
+      <div class="times" role="group" aria-label="Preferred time of day">{times}</div>
+      <p class="tz-note" data-when="coaching" hidden>{SUM_ICON["where"]}<span>Times are in your time zone (<b data-tz></b>). Sawsan is in Mountain Time (US) and will match your schedule.</span></p>
+      <div data-when="group" hidden>
+        <p class="bk-group-title">How many people?</p>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer people">−</button><output aria-live="polite">1 person</output><button type="button" data-step="1" aria-label="More people">+</button></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step">
+      <legend>Your details</legend>
+      <p class="bk-hint">So Sawsan can confirm your booking.</p>
+      <div class="fields">
+        <div class="field"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required placeholder="Your name"><span class="err">Please add your name.</span></div>
+        <div class="field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"><span class="err">Please add a valid email.</span></div>
+        <div class="field"><label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+1 (000) 000-0000"><span class="err">Please add a phone number.</span></div>
+        <div class="field"><span class="lbl">Best way to reach you</span><div class="contact-pref" role="group" aria-label="Best way to reach you">{prefs}</div></div>
+        <div class="field full" data-when="home" hidden><label for="bk-address">Your address <small>(near Tyler, Texas)</small></label><input id="bk-address" name="address" autocomplete="street-address" required placeholder="Street, city"><span class="err">Please add the address for the home visit.</span></div>
+        <div class="field" data-when="events" hidden><label for="bk-org">Organization or event <small>(optional)</small></label><input id="bk-org" name="org" autocomplete="organization" placeholder="Company, retreat, celebration"></div>
+        <div class="field" data-when="events" hidden><label for="bk-guests">Approx. guests <small>(optional)</small></label><input id="bk-guests" name="guests" inputmode="numeric" placeholder="e.g. 12"></div>
+        <div class="field full"><label for="bk-notes">Anything that will help Sawsan prepare? <small>(optional)</small></label><textarea id="bk-notes" name="notes" placeholder="What’s on your mind, or what you’d like from the session"></textarea></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave empty <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    </fieldset>
+
+    <fieldset class="bk-step">
+      <legend>Review and send</legend>
+      <p class="bk-hint">Check your request. You can edit anything before sending.</p>
+      <ul class="review"></ul>
+      <p class="bk-fine">This is a booking request, not a payment. Sawsan will confirm your time with you personally.</p>
+    </fieldset>
+
+    <div class="bk-done" role="status">
+      <div class="bk-check">{CHECK}</div>
+      <h3>Thank you.</h3>
+      <p></p>
+      <div class="btns"><a class="btn btn-seal" data-wa href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Message on WhatsApp</a><a class="btn btn-line" data-mail href="mailto:{EMAIL}" hidden>{ICON["mail"]}Send by email</a><a class="btn btn-line" href="/">Back to home</a></div>
+    </div>
+
+    <div class="bk-actions">
+      <span class="bk-help">Questions? <a href="{TEL}">Call</a> or <a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></span>
+      <div class="btns">
+        <button type="button" class="btn btn-seal" data-next disabled>Continue</button>
+        <button type="submit" class="btn btn-seal" data-send hidden><span class="spin" aria-hidden="true"></span><span class="lbl-ico">{CHECK}</span>Send request</button>
+      </div>
     </div>
   </div>
+  <noscript><p style="padding:20px">To book, call <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
+</form>"""
+
+
+def page_booking():
+    items = [("Home", "/"), ("Book a session", "/booking/")]
+    body = f"""<section class="page-hero solo" style="padding-bottom:clamp(36px,5vw,64px)">
+  <div class="wrap rv">{crumbs_html(items)}<h1>Book a session.</h1><p class="lede" style="margin-bottom:0">Four quick steps, about a minute. Sound healing near Tyler, Texas, or life coaching online from anywhere.</p></div>
+</section>
+<section class="sec" id="book" style="padding-top:0">
+  <div class="wrap">{booking_form()}</div>
 </section>
 <section class="sec on-dark" id="contact">
   <div class="wrap">
-    <div class="head rv">{kicker("Say hello")}<h2>Still wondering how coaching can help?</h2><p class="lede">Send a message and I’ll get back to you. From Texas, serving the world.</p></div>
+    <div class="head rv"><h2>Rather talk first?</h2><p class="lede">Call, text or send a message. From Texas, serving the world.</p></div>
     <div class="contacts">
       <a class="contact rv" href="{TEL}">{ICON["phone"]}<small>Call or text</small><strong>{PHONE}</strong></a>
       <a class="contact rv d1" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}<small>WhatsApp</small><strong>Message me</strong></a>
       <a class="contact rv d2" href="mailto:{EMAIL}">{ICON["mail"]}<small>Email</small><strong>{EMAIL}</strong></a>
-      <a class="contact rv d3" href="{CALENDLY}" target="_blank" rel="noopener">{ICON["calendar"]}<small>Online booking</small><strong>Calendly</strong></a>
+      <a class="contact rv d3" href="{SOCIAL["Instagram"]}" target="_blank" rel="noopener">{ICON["Instagram"]}<small>Instagram</small><strong>@coachsawsan</strong></a>
     </div>
   </div>
-</section>'''
+</section>"""
     return layout("/booking/", "Book a Session | Coach Sawsan",
-                  "Book sound healing or life coaching with Coach Sawsan. Private, home visit and group sound healing near Tyler, Texas, and online coaching. Call +1 (719) 225-6176.",
-                  body, [crumbs_ld(items)])
+                  "Book sound healing near Tyler, Texas or online life coaching with Coach Sawsan in four quick steps. Private sessions $130, home visits $150, group sound baths $100/person, coaching $200.",
+                  body, [crumbs_ld(items)], scripts=f'<script src="/assets/js/booking.js?v={ASSET_V}" defer></script>\n', body_class="has-booker")
 
 
 def page_404():
@@ -741,7 +839,7 @@ def main():
             + "".join(f"- {n}: {p}{(' ' + u) if u else ''}. {(m + '. ') if m else ''}{d}\n" for n, p, u, m, d in SH_OFFERS)
             + "- What to bring: comfortable clothes and an open mind. Mats, blankets and pillows are provided.\n\n## Life Coaching (online, worldwide)\n- Life Coach / Breakthrough Session: $200, online.\n- Approaches: breakthrough coaching, NLP, hypnotherapy, positive psychology, psychoneuroimmunology (PNI).\n\n## Credentials\n"
             + "- Robert Simic Coaching Institute: Certified Life Coach, NLP Coach, NLP Practitioner, Hypnotist, RSCI Coach, Time Paradigm Techniques Practitioner, Personal Breakthrough Experience.\n- Harvard Medical School continuing education: Coaching in Leadership and Healthcare; Cognitive Behavioral Therapy: Clinical State of the Art; Update on Neurology and Psychiatry of Women; Sex, Sexuality, and Gender: The Transition to Adulthood.\n- Ten years at Johnson & Johnson MENA; J&J Leadership Award.\n\n## Pages\n"
-            + "".join(f"- {SITE}{u}\n" for u in urls) + f"\n## Contact\n- Phone / WhatsApp: {PHONE}\n- Email: {EMAIL}\n- Booking: {CALENDLY}\n" + "".join(f"- {n}: {u}\n" for n, u in SOCIAL.items()))
+            + "".join(f"- {SITE}{u}\n" for u in urls) + f"\n## Contact\n- Phone / WhatsApp: {PHONE}\n- Email: {EMAIL}\n- Booking: {SITE}/booking/\n" + "".join(f"- {n}: {u}\n" for n, u in SOCIAL.items()))
     write("llms.txt", llms)
     print(f"Built {len(pages)} pages")
 
