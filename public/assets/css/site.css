@@ -624,3 +624,61 @@ main { overflow-x: clip; }
   .booker { overflow: visible; }
   .bk-main { border-radius: 0 0 22px 22px; }
 }
+
+/* ================= Specialities page ================= */
+.nav { gap: clamp(16px, 2vw, 32px); }
+@media (max-width: 1180px) and (min-width: 1001px) { .nav > a:not(.btn) { font-size: 13.5px; } .nav { gap: 16px; } .brand img { height: 46px; } }
+.spec-index { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.spec-index a { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); text-decoration: none; font: 600 15px/1 var(--display); transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }
+.spec-index a span { font-size: 12.5px; color: var(--seal); font-variant-numeric: lining-nums; }
+.spec-index a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.spec-index a:hover span { color: var(--seal-soft); }
+.spec-index a:active { transform: scale(.96); }
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 10px); }
+.spec:first-child { border-top: 0; padding-top: 0; }
+.spec.flip .spec-media { order: 2; }
+.spec-media { position: relative; }
+.spec-media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--r); }
+.spec-num { position: absolute; left: 18px; top: 18px; width: 54px; height: 54px; border-radius: 50%; background: var(--white); display: grid; place-items: center; font: 600 16px/1 var(--display); color: var(--seal); font-variant-numeric: lining-nums; box-shadow: 0 10px 24px -14px rgba(22,19,18,.5); }
+.spec-body h2 { font-size: clamp(32px, 3.6vw, 50px); margin-bottom: 10px; }
+.spec-title { font: 600 clamp(19px, 1.7vw, 22px)/1.35 var(--display); letter-spacing: -.01em; color: var(--seal); margin-bottom: 14px; }
+.spec-points { list-style: none; padding: 0; margin: 22px 0 30px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.spec-points li { padding: 12px 0 12px 30px; border-bottom: 1px solid var(--line); position: relative; font: 500 16px/1.4 var(--display); }
+.spec-points li::before { content: ""; position: absolute; left: 4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--seal); }
+@media (max-width: 880px) { .spec { grid-template-columns: 1fr; } .spec.flip .spec-media { order: 0; } }
+
+/* ================= Quotes page ================= */
+.motto { margin: 0 auto; max-width: 980px; text-align: center; }
+.motto blockquote { margin: 0 0 22px; font: 600 clamp(28px, 3.6vw, 50px)/1.18 var(--display); letter-spacing: -.03em; }
+.motto blockquote::before { content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 26px; background: url(/assets/img/seal-220.webp) center/contain no-repeat; transform: rotate(-8deg); }
+.motto figcaption, .q-card figcaption { font: 600 15px/1.3 var(--display); color: var(--seal); }
+.q-grid { columns: 2 380px; column-gap: 24px; }
+.q-card { break-inside: avoid; margin: 0 0 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(28px, 3.4vw, 44px); display: flex; flex-direction: column; transition: transform .45s var(--ease), box-shadow .45s; }
+.q-card:hover { transform: translateY(-5px); box-shadow: 0 34px 60px -44px rgba(22,19,18,.55); }
+.q-card .label { color: var(--seal); margin-bottom: 18px; }
+.q-card blockquote { margin: 0 0 30px; font: 600 clamp(24px, 2.4vw, 32px)/1.24 var(--display); letter-spacing: -.025em; }
+.q-big blockquote::before { content: "“"; display: block; font: 600 72px/.7 var(--display); color: var(--seal); margin-bottom: 14px; }
+.q-card h3 { font-size: clamp(24px, 2.3vw, 30px); margin-bottom: 20px; }
+.q-card figcaption { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.q-dark { background: var(--ink); color: var(--on-dark); border-color: var(--ink); }
+.q-dark .label, .q-dark figcaption { color: var(--seal-soft); }
+.q-dark figcaption { border-color: var(--line-dark); }
+.q-list { list-style: none; padding: 0; margin: 0 0 26px; counter-reset: q; }
+.q-list li { counter-increment: q; display: grid; grid-template-columns: 34px 1fr; padding: 13px 0; border-top: 1px solid var(--line); font: 500 17px/1.4 var(--display); }
+.q-list li::before { content: counter(q, decimal-leading-zero); font-size: 13.5px; color: var(--seal); padding-top: 3px; font-variant-numeric: lining-nums; }
+.q-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-bottom: 26px; }
+.q-head { font: 600 14px/1 var(--display); color: var(--on-dark-2); padding: 0 4px 6px; }
+.q-from, .q-to { padding: 14px 16px; border-radius: 12px; font: 500 15.5px/1.35 var(--display); }
+.q-from { background: rgba(255,253,249,.06); color: var(--on-dark-2); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
+.q-to { background: var(--seal); color: #fff; position: relative; }
+.q-pyr { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 6px; justify-items: center; }
+.q-pyr li { width: var(--w); text-align: center; padding: 12px 10px; border-radius: 10px; font: 500 14.5px/1.3 var(--display); background: var(--blush); color: var(--ink); }
+.q-pyr li:first-child { background: var(--seal); color: #fff; }
+.q-pyr li:nth-child(2) { background: var(--seal-soft); color: #fff; }
+.q-orig { all: unset; cursor: zoom-in; display: inline-flex; align-items: center; gap: 10px; font: 500 13.5px/1 var(--display); color: var(--stone); border-radius: 10px; transition: color .3s; }
+.q-dark .q-orig { color: var(--on-dark-2); }
+.q-orig img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; transition: transform .35s var(--ease); }
+.q-orig:hover { color: var(--seal); }
+.q-orig:hover img { transform: scale(1.1) rotate(-3deg); }
+.q-orig:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+@media (max-width: 520px) { .q-pairs { grid-template-columns: 1fr 1fr; } .q-from, .q-to { font-size: 14px; padding: 12px; } }

@@ -27,7 +27,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "11"
+ASSET_V = "12"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -183,7 +183,7 @@ def socials():
     return "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Coach Sawsan on {n}">{ICON[n]}</a>' for n, u in SOCIAL.items())
 
 
-NAV = [("/coaching/", "Life Coaching"), ("/sound-healing/", "Sound Healing"), ("/about/", "About"), ("/booking/#contact", "Contact")]
+NAV = [("/coaching/", "Life Coaching"), ("/sound-healing/", "Sound Healing"), ("/specialities/", "Specialities"), ("/quotes/", "Quotes"), ("/about/", "About"), ("/booking/#contact", "Contact")]
 
 
 def header(path):
@@ -208,7 +208,7 @@ def footer():
         <div class="socials">{socials()}</div>
       </div>
       <div><h4>Work with me</h4><ul>
-        <li><a href="/coaching/">Life Coaching</a></li><li><a href="/sound-healing/">Sound Healing</a></li><li><a href="/booking/">Book a session</a></li><li><a href="/about/">About Sawsan</a></li><li><a href="/about/#credentials">Credentials</a></li></ul></div>
+        <li><a href="/coaching/">Life Coaching</a></li><li><a href="/sound-healing/">Sound Healing</a></li><li><a href="/specialities/">Specialities</a></li><li><a href="/quotes/">Quotes</a></li><li><a href="/booking/">Book a session</a></li><li><a href="/about/">About Sawsan</a></li><li><a href="/about/#credentials">Credentials</a></li></ul></div>
       <div><h4>Specialties</h4><ul>
         <li><a href="/break-through/">Breakthrough Coaching</a></li><li><a href="/neuro-linguistic-programming-nlp/">NLP</a></li><li><a href="/hypnotherapy/">Hypnotherapy</a></li><li><a href="/positive-psychology/">Positive Psychology</a></li><li><a href="/psychoneuroimmunology-pni/">Psychoneuroimmunology</a></li></ul></div>
       <div><h4>Say hello</h4><ul>
@@ -812,6 +812,105 @@ def page_booking():
                   body, [crumbs_ld(items)], scripts=f'<script src="/assets/js/booking.js?v={ASSET_V}" defer></script>\n', body_class="has-booker")
 
 
+SPEC_DETAIL = {
+    "break-through": ("Find the root cause", "Breakthrough coaching goes beyond surface-level solutions to uncover the limiting beliefs, unresolved emotions and past experiences behind the challenges you face, so the change you make lasts.",
+                      ["Uncovering root causes", "Gaining deep insights", "Facilitating profound change"]),
+    "neuro-linguistic-programming-nlp": ("Change the way you speak to yourself", "NLP helps you shift negative thought patterns and process loops. It focuses on language: how you talk about yourself shapes how you behave. It can bust through tough mental barriers and give you more control over your thoughts and emotions.",
+                      ["Certified NLP Practitioner", "Certified NLP Coach", "Robert Simic Coaching Institute"]),
+    "hypnotherapy": ("A focused path to change, when you feel ready", "Hypnosis isn’t for everyone, but for those who feel ready, it can be a powerful part of an effective plan. Research has shown its effectiveness for a variety of psychological and medical conditions, including physical pain relief.",
+                      ["Only when you feel ready", "Certified Hypnotist", "Part of your coaching plan"]),
+    "positive-psychology": ("Focus on what is working", "It’s easy to get caught up in fix-it mode: what is wrong and how we are failing. That default way of thinking keeps us in negative patterns, because what we focus on creates our reality.",
+                      ["Strengths, not just problems", "Values and purpose", "A healthier default mindset"]),
+    "psychoneuroimmunology-pni": ("Your mind and body are connected", "If physical pain or dysfunction is part of what makes you feel stuck, we can explore PNI together: the links between your nervous system, immune system and other internal functions, and how your mind can influence your health.",
+                      ["Mind and body together", "Pain and wellbeing", "Whole-person coaching"]),
+    "sound-healing": ("Rest deeply in sound", "Tibetan singing bowls guide you into a calm, meditative state. You simply lie down, close your eyes and listen. The vibrations may influence brain waves, circulation and the nervous system, supporting relaxation and stress reduction.",
+                      ["In person near Tyler, Texas", "Private, home visit and group", "From $100"]),
+}
+
+
+def page_specialities():
+    items = [("Home", "/"), ("Specialities", "/specialities/")]
+    rows = ""
+    for i, s in enumerate(SPECIALTIES):
+        title, text, points = SPEC_DETAIL[s["slug"]]
+        pts = "".join(f"<li>{e(p)}</li>" for p in points)
+        where = "Sound healing · near Tyler, Texas" if s["slug"] == "sound-healing" else "Life coaching · online, worldwide"
+        book = (f'<a class="btn btn-seal" href="{BOOK_SH}">{ICON["calendar"]}Book sound healing</a>' if s["slug"] == "sound-healing"
+               else f'<a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book a session</a>')
+        rows += f'''<article class="spec{' flip' if i % 2 else ''}" id="{s["slug"]}">
+  <div class="spec-media rv">{img(s["img"], s["alt"], sizes="(max-width: 880px) 92vw, 560px")}<span class="spec-num">{i + 1:02d}</span></div>
+  <div class="spec-body rv d1">
+    <p class="label">{where}</p>
+    <h2>{e(s["name"])}</h2>
+    <p class="spec-title">{e(title)}</p>
+    <p class="muted">{e(text)}</p>
+    <ul class="spec-points">{pts}</ul>
+    <div class="btns">{book}<a class="btn btn-line" href="/{s["slug"]}/">Learn more</a></div>
+  </div>
+</article>'''
+    index = "".join(f'<a href="#{s["slug"]}"><span>{i + 1:02d}</span>{e(s["short"] if s["slug"] != "psychoneuroimmunology-pni" else "PNI")}</a>' for i, s in enumerate(SPECIALTIES))
+    body = f'''<section class="page-hero solo">
+  <div class="wrap rv">{crumbs_html(items)}<h1>Specialities.</h1>
+  <p class="lede">Six approaches, one goal: to help you release what holds you back and build the life you’ve always wanted. Every session is shaped around you, and often combines more than one.</p>
+  <nav class="spec-index" aria-label="Specialities">{index}</nav></div>
+</section>
+<section class="sec bg-white" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">{rows}</div></section>
+{cta()}'''
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Coach Sawsan specialities",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": SITE + f"/{s['slug']}/"} for i, s in enumerate(SPECIALTIES)]}
+    return layout("/specialities/", "Specialities | Coaching, NLP, Hypnotherapy & Sound Healing | Coach Sawsan",
+                  "Coach Sawsan’s specialities: breakthrough coaching, NLP, hypnotherapy, positive psychology, psychoneuroimmunology (PNI) and Tibetan singing bowl sound healing near Tyler, Texas.",
+                  body, [crumbs_ld(items), ld], og="/assets/img/breakthrough-coaching-1400.webp")
+
+
+QUOTES = [
+    {"kind": "quote", "img": 2, "text": "To handle yourself, use your head; to handle others, use your heart.", "tag": "Relationships"},
+    {"kind": "quote", "img": 7, "text": "What would you do if you weren’t afraid?", "tag": "Courage"},
+    {"kind": "quote", "img": 5, "text": "Every action taken for your business will lead you to your success.", "tag": "Action"},
+    {"kind": "list", "img": 1, "title": "Success starts with", "items": ["Consistency", "Perseverance", "Faith"], "tag": "Success"},
+    {"kind": "pairs", "img": 6, "title": "Reset your mindset", "pairs": [("I give up", "I can try again"), ("I am not ___ enough", "I am complete as I am"), ("I can’t do this", "I can learn"), ("I might fail", "I can learn from my mistakes and come out stronger")], "tag": "Mindset"},
+    {"kind": "list", "img": 3, "title": "Examples of trust and commitment", "items": ["Responding to emotional bids", "Transparency", "Communicating “I am here for you”", "Follow through", "Saying “you can depend on me, no matter what”"], "tag": "Trust"},
+    {"kind": "pyramid", "img": 4, "title": "Hierarchy of needs", "items": ["Self-fulfillment needs", "Self-esteem needs", "Belongingness & love needs", "Safety needs", "Physiological needs"], "tag": "Needs"},
+]
+
+
+def page_quotes():
+    items = [("Home", "/"), ("Quotes", "/quotes/")]
+    cards = ""
+    for i, q in enumerate(QUOTES):
+        orig = f'<button type="button" class="q-orig" data-full="/assets/img/quote-{q["img"]}-642.webp" data-alt="{e(q.get("text") or q["title"])}" aria-label="See the original post">{img(f"quote-{q["img"]}", q.get("text") or q["title"], sizes="64px")}<span>Original post</span></button>'
+        if q["kind"] == "quote":
+            inner = f'<blockquote>{e(q["text"])}</blockquote>'
+        elif q["kind"] == "list":
+            inner = f'<h3>{e(q["title"])}</h3><ul class="q-list">' + "".join(f"<li>{e(x)}</li>" for x in q["items"]) + "</ul>"
+        elif q["kind"] == "pairs":
+            inner = (f'<h3>{e(q["title"])}</h3><div class="q-pairs"><span class="q-head">Instead of…</span><span class="q-head">Think…</span>'
+                     + "".join(f'<span class="q-from">{e(a)}</span><span class="q-to">{e(b)}</span>' for a, b in q["pairs"]) + "</div>")
+        else:
+            n = len(q["items"])
+            inner = f'<h3>{e(q["title"])}</h3><ol class="q-pyr">' + "".join(f'<li style="--w:{40 + 60 * k / (n - 1):.0f}%">{e(x)}</li>' for k, x in enumerate(q["items"])) + "</ol>"
+        cls = "q-card" + (" q-big" if q["kind"] == "quote" else "") + (" q-dark" if i in (1, 4) else "")
+        cards += f'<figure class="{cls} rv{" d1" if i % 2 else ""}"><p class="label">{e(q["tag"])}</p>{inner}<figcaption>Coach Sawsan{orig}</figcaption></figure>'
+    body = f'''<section class="page-hero solo">
+  <div class="wrap rv">{crumbs_html(items)}<h1>Quotes.</h1>
+  <p class="lede">Short reminders from Coach Sawsan to carry with you: on courage, success, trust and the way you speak to yourself.</p></div>
+</section>
+<section class="sec-sm bg-white">
+  <div class="wrap">
+    <figure class="motto rv"><blockquote>To change your life, luck, or destiny, you must first change from within. No magic can do that, only your own efforts.</blockquote><figcaption>Coach Sawsan</figcaption></figure>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap"><div class="q-grid">{cards}</div>
+  <p class="muted rv" style="margin-top:44px;text-align:center">New reminders are shared on <a href="{SOCIAL["Instagram"]}" target="_blank" rel="noopener">Instagram</a>, <a href="{SOCIAL["TikTok"]}" target="_blank" rel="noopener">TikTok</a> and <a href="{SOCIAL["Facebook"]}" target="_blank" rel="noopener">Facebook</a>.</p></div>
+</section>
+{cta()}
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Original post"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>'''
+    return layout("/quotes/", "Quotes & Daily Inspiration | Coach Sawsan",
+                  "Inspirational quotes and reminders from Coach Sawsan on courage, success, trust, mindset and the hierarchy of needs.",
+                  body, [crumbs_ld(items)], og="/assets/img/quote-2-642.webp")
+
+
 def page_404():
     body = f'''<section class="nf"><div class="wrap narrow rv">{seal("cta-seal")}<h1 style="font-size:clamp(44px,6vw,80px)">This page took another path.</h1><p class="lede" style="margin:0 auto 34px">The page you’re looking for has moved or no longer exists.</p><div class="btns" style="justify-content:center"><a class="btn btn-seal" href="/">Back home</a><a class="btn btn-line" href="/booking/">Book a session</a></div></div></section>'''
     return layout("/404", "Page not found | Coach Sawsan", "This page could not be found.", body)
@@ -826,12 +925,12 @@ def write(rel, text):
 
 def main():
     pages = {"index.html": page_home(), "sound-healing/index.html": page_sound(), "coaching/index.html": page_coaching(),
-             "about/index.html": page_about(), "booking/index.html": page_booking(), "404.html": page_404()}
+             "about/index.html": page_about(), "booking/index.html": page_booking(), "specialities/index.html": page_specialities(), "quotes/index.html": page_quotes(), "404.html": page_404()}
     for slug in SPEC:
         pages[f"{slug}/index.html"] = page_spec(slug)
     for rel, t in pages.items():
         write(rel, t)
-    urls = ["/", "/coaching/", "/sound-healing/", "/about/", "/booking/"] + [f"/{s}/" for s in SPEC]
+    urls = ["/", "/coaching/", "/sound-healing/", "/specialities/", "/quotes/", "/about/", "/booking/"] + [f"/{s}/" for s in SPEC]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Bingbot", "Applebot"]
     write("robots.txt", "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n")
