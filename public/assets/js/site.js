@@ -76,7 +76,25 @@
   // Home hero: intro sequence + scroll parallax (progress written to --p)
   const hero = document.querySelector('[data-parallax]');
   if (hero) {
-    requestAnimationFrame(() => hero.classList.add('hero-in'));
+    const startHero = () => requestAnimationFrame(() => hero.classList.add('hero-in'));
+    const reel = document.querySelector('.reel');
+    if (reel && document.documentElement.classList.contains('reel-on')) {
+      let ended = false;
+      const end = () => {
+        if (ended) return; ended = true;
+        try { sessionStorage.setItem('cs-reel', '1'); } catch (e) {}
+        reel.classList.add('reel-out');
+        setTimeout(startHero, 350);
+        setTimeout(() => { document.documentElement.classList.remove('reel-on'); reel.remove(); }, 1100);
+      };
+      requestAnimationFrame(() => reel.classList.add('reel-play'));
+      setTimeout(end, 3300);
+      reel.addEventListener('click', end);
+      addEventListener('keydown', end, { once: true });
+    } else {
+      reel && reel.remove();
+      startHero();
+    }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let ticking = false;
       const set = () => {

@@ -759,3 +759,31 @@ main { overflow-x: clip; }
   .js .hero .ring-c path { stroke-dashoffset: 0; animation: none; }
 }
 .hero h1.split { display: block; }
+
+/* ================= Logo reel (home intro, once per visit) ================= */
+.reel { display: none; }
+.reel-on .reel { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--ink); cursor: pointer; transition: clip-path 1s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0); }
+.reel-on body { overflow: hidden; }
+.reel.reel-out { clip-path: inset(0 0 100% 0); }
+@property --ra { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.reel-logo { position: relative; width: min(80vw, 640px); aspect-ratio: 611 / 402; }
+.rl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.rl-ring { -webkit-mask: conic-gradient(from 128deg at 33% 49.4%, #000 var(--ra), transparent 0); mask: conic-gradient(from 128deg at 33% 49.4%, #000 var(--ra), transparent 0); }
+.rl-top, .rl-bottom { transform-origin: 33% 49.4%; }
+.rl-word { clip-path: inset(0 0 0 33%); }
+.rl-seal { transform-origin: 9.5% 50.5%; }
+.reel-skip { position: absolute; right: 22px; bottom: 22px; font: 600 14px/1 var(--display); color: rgba(255,253,249,.55); background: none; border: 1.5px solid rgba(255,253,249,.2); border-radius: 999px; padding: 11px 18px; cursor: pointer; transition: color .3s, border-color .3s; }
+.reel-skip:hover { color: #fff; border-color: #fff; }
+.reel-play .rl-ring { opacity: 1; animation: reel-ring 1.25s .15s cubic-bezier(.65, 0, .35, 1) forwards; }
+.reel-play .rl-top { animation: reel-t1 1s .8s var(--ease) forwards; }
+.reel-play .rl-bottom { animation: reel-t2 1s 1s var(--ease) forwards; }
+.reel-play .rl-seal { animation: reel-seal .85s 1.4s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+.reel-play .rl-word { animation: reel-word .95s 1.8s cubic-bezier(.65, 0, .35, 1) forwards; }
+.reel-play .reel-logo { animation: reel-breathe 3.3s ease both; }
+@keyframes reel-ring { from { --ra: 0deg; } to { --ra: 360deg; } }
+@keyframes reel-t1 { from { opacity: 0; transform: rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes reel-t2 { from { opacity: 0; transform: rotate(30deg); } to { opacity: 1; transform: none; } }
+@keyframes reel-seal { 0% { opacity: 0; transform: scale(2.6) rotate(-60deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes reel-word { from { opacity: 1; clip-path: inset(0 100% 0 33%); transform: translateX(-24px); } to { opacity: 1; clip-path: inset(0 0 0 33%); transform: none; } }
+@keyframes reel-breathe { 0% { scale: .94; } 100% { scale: 1.02; } }
+@media (max-width: 600px) { .reel-logo { width: 94vw; } }

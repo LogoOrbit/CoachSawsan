@@ -27,7 +27,7 @@ SOCIAL = {
     "LinkedIn": "https://www.linkedin.com/in/coach-sawsan-72726410/",
     "Threads": "https://www.threads.com/@coachsawsan",
 }
-ASSET_V = "14"
+ASSET_V = "16"
 e = html.escape
 
 # ---------------------------------------------------------------- icons
@@ -246,9 +246,10 @@ def layout(path, title, desc, body, schema=(), og="/assets/img/hero-circle-900.w
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Raleway:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+{REEL_BOOT if path == "/" else ""}
 {head_extra}{ld}</head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
-{header(path)}
+{REEL if path == "/" else ""}{header(path)}
 <main id="main">
 {body}
 </main>
@@ -369,6 +370,10 @@ def ring(photo_html, badge=""):
 
 
 # ---------------------------------------------------------------- pages
+REEL_BOOT = '<script>try{if(!sessionStorage.getItem("cs-reel")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reel-on")}catch(e){}</script>'
+REEL = '<div class="reel" aria-hidden="true">\n  <div class="reel-logo">\n    <img class="rl rl-ring" src="/assets/img/logo-ring.png" width="611" height="402" alt="">\n    <img class="rl rl-top" src="/assets/img/logo-top.png" width="611" height="402" alt="">\n    <img class="rl rl-bottom" src="/assets/img/logo-bottom.png" width="611" height="402" alt="">\n    <img class="rl rl-word" src="/assets/img/logo-word.png" width="611" height="402" alt="">\n    <img class="rl rl-seal" src="/assets/img/logo-seal.png" width="611" height="402" alt="">\n  </div>\n  <button type="button" class="reel-skip" tabindex="-1">Skip</button>\n</div>'
+
+
 def page_home():
     photo = img("hero-circle", "Coach Sawsan by the window with Tibetan singing bowls", sizes="(max-width: 920px) 300px, 380px", eager=True)
     badge = '<div class="ring-badge"><strong>11 certificates</strong>Harvard Medical School CME &amp; Robert Simic Coaching Institute</div>'
@@ -428,7 +433,7 @@ def page_home():
 
 <section class="sec bg-blush" id="sound-healing">
   <div class="wrap split split-narrow">
-    <div class="frame tall rv">{img("sawsan-sound-healing", "Coach Sawsan with Tibetan singing bowls", sizes="(max-width: 880px) 90vw, 480px", pos="42% 20%")}{seal("stamp")}</div>
+    <div class="frame tall rv">{img("sawsan-sound-healing", "Coach Sawsan with Tibetan singing bowls", sizes="(max-width: 880px) 90vw, 480px", pos="42% 20%")}</div>
     <div>{menu_card()}</div>
   </div>
 </section>
@@ -479,7 +484,7 @@ def page_sound():
       <p>The vibrations from sound therapy may influence brain waves, circulation, and the nervous system, facilitating a state of relaxation, stress reduction, and healing. It is believed that sound waves penetrate deep into the body, helping to reduce blockages or energetic imbalances.</p>
       <div class="note" style="margin-top:28px">{label("My instrument")}<p>Traditional Tibetan singing bowls.</p></div>
     </div>
-    <div class="rv d1"><div class="phone"><video src="/assets/video/sound-healing.mp4" poster="/assets/img/sound-healing-video-poster-480.webp" width="480" height="848" controls muted playsinline loop preload="metadata" aria-label="Sound healing with Coach Sawsan"></video>{seal("stamp")}</div></div>
+    <div class="rv d1"><div class="phone"><video src="/assets/video/sound-healing.mp4" poster="/assets/img/sound-healing-video-poster-480.webp" width="480" height="848" controls muted playsinline loop preload="metadata" aria-label="Sound healing with Coach Sawsan"></video></div></div>
   </div>
 </section>
 <section class="sec bg-blush" id="offerings">
@@ -511,7 +516,7 @@ def page_coaching():
     items = [("Home", "/"), ("Life Coaching", "/coaching/")]
     hero = page_hero(items, "For the mind", "Life coaching to change from within.", ABOUT_TEXT,
                      f'<div class="btns"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book online</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask on WhatsApp</a></div>',
-                     f'<div class="frame tall rv d1">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 880px) 90vw, 460px", eager=True, pos="50% 0%")}{seal("stamp")}</div>')
+                     f'<div class="frame tall rv d1">{img("sawsan-chair", "Coach Sawsan seated in an armchair", sizes="(max-width: 880px) 90vw, 460px", eager=True, pos="50% 0%")}</div>')
     journey = [
         ("Building the foundation", "A trusting relationship where you feel safe and supported."),
         ("Exploring the surface", "We look at the challenges, symptoms and problems you’ve identified."),
@@ -624,7 +629,7 @@ def page_spec(slug):
     items = [("Home", "/"), ("Life Coaching", "/coaching/"), (s["name"], f"/{slug}/")]
     hero = page_hero(items, "Specialty", h1, lede,
                      f'<div class="btns"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book a session · $200</a><a class="btn btn-line" href="{TEL}">{ICON["phone"]}Call</a></div>',
-                     f'<div class="frame rv d1">{img(s["img"], s["alt"], sizes="(max-width: 880px) 90vw, 460px", eager=True)}{seal("stamp")}</div>')
+                     f'<div class="frame rv d1">{img(s["img"], s["alt"], sizes="(max-width: 880px) 90vw, 460px", eager=True)}</div>')
     body = f'''{hero}
 <section class="sec bg-white"><div class="wrap narrow rv">{prose}
 <div class="btns" style="margin-top:40px"><a class="btn btn-seal" href="{BOOK_CO}">{ICON["calendar"]}Book online coaching</a><a class="btn btn-line" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}Ask a question</a></div></div></section>
@@ -644,7 +649,7 @@ def page_about():
         groups += f'<div class="cert-group" id="{key}"><div class="cert-head rv">{img(logo, org + " logo", sizes="54px")}<div><h3>{e(org)}</h3><p>{e(sub)}</p></div></div><div class="cert-grid">{figs}</div></div>'
     hero = page_hero(items, "About", "Hello, I’m Sawsan.", ABOUT_TEXT,
                      f'<div class="btns"><a class="btn btn-seal" href="/booking/">{ICON["calendar"]}Book a session</a><a class="btn btn-line" href="#credentials">My credentials</a></div>',
-                     f'<div class="frame tall rv d1">{img("sawsan-portrait-red", "Portrait of Coach Sawsan", sizes="(max-width: 880px) 90vw, 440px", eager=True, pos="50% 0%")}{seal("stamp")}</div>')
+                     f'<div class="frame tall rv d1">{img("sawsan-portrait-red", "Portrait of Coach Sawsan", sizes="(max-width: 880px) 90vw, 440px", eager=True, pos="50% 0%")}</div>')
     body = f'''{hero}
 <section class="sec bg-white">
   <div class="wrap split split-wide">
